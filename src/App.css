@@ -26,6 +26,7 @@
 .secondary-actions {
   justify-content: space-between;
   align-items: center;
+  margin-top:4%
 }
 
 .btn {
@@ -386,10 +387,29 @@
 }
 
 @media (max-width: 640px) {
+  .actions {
+    padding: 1rem;
+  }
+
   .actions > div,
   .secondary-actions {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
+  }
+
+  .actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pdf-field {
+    flex-direction: column;
+  }
+
+  .pdf-field input,
+  .pdf-field .btn {
+    width: 100%;
   }
 
   .field-row {
@@ -400,13 +420,36 @@
     grid-template-columns: 1fr;
   }
 
-  .table-head,
+  .table-head {
+    display: none;
+  }
+
   .table-row {
-    grid-template-columns: 1.5fr 1fr 0.8fr 1fr 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .table-row span:nth-child(1) {
+    grid-column: 1 / span 2;
+    font-weight: 600;
+  }
+
+  .table-row span:nth-last-child(2) {
+    justify-self: flex-start;
   }
 
   .invoice-row {
-    grid-template-columns: 0.6fr 1.5fr 0.8fr 0.9fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .invoice-row span:nth-child(1),
+  .invoice-row span:nth-child(2) {
+    grid-column: 1 / span 2;
+  }
+
+  .panel {
+    padding: 1.1rem;
   }
 }
 
